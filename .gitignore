@@ -1,0 +1,11 @@
+# віртуальне оточення
+.venv/
+
+# службові файли Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# секрети: паролі, ключі
+.env
+.streamlit/secrets.toml
