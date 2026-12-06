@@ -1,6 +1,5 @@
 # main.py – ПОКАЗ у терміналі: бриф перед візитом для кількох клієнтів.
 # Запуск з кореня проєкту:  python main.py
-from dbm import error
 
 from app import config
 from app.brief import filter_sales, make_brief, summarize
