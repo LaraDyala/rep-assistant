@@ -1,0 +1,35 @@
+СХЕМА БАЗИ my_app.db – «Асистент торгового представника»
+(дані вигадані; SQL-опис – у db/create_tables.sql)
+
+  clients                       sales                            products
+  ─────────────────             ─────────────────────            ─────────────────
+  client_id  TEXT  PK  ──1───<  client_id  TEXT  FK              code      TEXT  PK
+  name       TEXT  NOT NULL     code       TEXT  FK  >───1──     name      TEXT  NOT NULL UNIQUE
+  city       TEXT  NOT NULL     id         INTEGER PK AUTOINC.   category  TEXT  NOT NULL
+  segment    TEXT  NOT NULL     order_id   TEXT  NOT NULL        price     REAL  NOT NULL, > 0
+  overdue_days INTEGER          date       TEXT  NOT NULL        pack_qty  INTEGER NOT NULL, > 0
+     NOT NULL, DEFAULT 0, >= 0  qty        INTEGER NOT NULL, > 0
+                                price      REAL  NOT NULL, > 0
+
+ТАБЛИЦІ
+- clients  – 15 клієнтів: хто, де, тип, на скільки днів прострочена оплата.
+- products – 36 товарів каталогу: код, назва, категорія, ціна за каталогом, кратність упаковки.
+- sales    – 2136 рядків продажів за 12 місяців (головна таблиця). Одне замовлення (order_id)
+             складається з кількох рядків – по одному на товар. Тому order_id не унікальний,
+             а ключ рядка – окремий id.
+
+ЗВ'ЯЗКИ
+- clients.client_id (PK) → sales.client_id (FK): один клієнт – багато рядків продажів.
+- products.code (PK)     → sales.code (FK):      один товар – багато рядків продажів.
+  Через ці два ключі sales пов'язує клієнтів із товарами («хто що купував»).
+
+ЧОМУ ТАК
+- Назва, місто клієнта й назва товару зберігаються ОДИН раз, а не в кожному з 2136 рядків.
+- FK не дає записати продаж неіснуючому клієнту або неіснуючого товару.
+- CHECK (qty > 0, price > 0) не пускає в базу від'ємні й нульові значення.
+- sales.price окремо від products.price: будмаркети мають знижку 5 %, тож ціна в замовленні
+  може відрізнятися від каталожної.
+- Дата – TEXT у форматі РРРР-ММ-ДД: у SQLite немає окремого типу дати, а такий текст
+  правильно сортується і порівнюється.
+- Зіпсовані рядки з sales.csv (текст замість числа, порожній код, 13-й місяць) у базу
+  не потрапили: їх відсіяв load_sales під час перенесення (tools/build_db.py).

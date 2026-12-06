@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 
 from app.brief import days_since_last_order, make_brief, sleeping_categories, summarize
-from app.data_loader import read_table
+from app.data_loader import read_query, read_table
 from app.exceptions import DataFileError
 
 TODAY = pd.Timestamp("2026-11-25")
@@ -71,3 +71,8 @@ def test_quiet_client():
 def test_missing_file_raises_error(tmp_path):
     with pytest.raises(DataFileError):
         read_table(tmp_path / "no_such_file.csv", ["code"])
+
+
+def test_missing_database_raises_error(tmp_path):
+    with pytest.raises(DataFileError):
+        read_query(tmp_path / "no_such_file.db", "SELECT 1")

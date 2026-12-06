@@ -62,7 +62,10 @@ rep-assistant/
 │   └── exceptions.py    # власні винятки: ReportError → DataFileError
 ├── data/                # вигадані дані: товари, клієнти, продажі за 12 місяців
 ├── tests/test_brief.py  # 7 тестів на маленьких таблицях з відомою відповіддю
+├── db/                  # база SQLite, схема і запити (ДЗ7)
 ├── tools/generate_data.py  # генератор вигаданих даних (seed 42)
+├── tools/build_db.py    # CSV → db/my_app.db
+├── tools/run_sql.py     # виконує запити з db/queries.sql
 └── docs/persona.md      # для кого застосунок і які в нього принципи
 ```
 
@@ -71,6 +74,27 @@ rep-assistant/
 Усі дані **вигадані**: марка KV, 36 товарів, 15 клієнтів, близько 2 140 рядків продажів (12.2025–11.2026). У них навмисно закладено «історії», які має знайти бриф: клієнт, що згасає, прострочена оплата, клієнт, який перестав брати категорію, сезонні садові центри. Згенерувати дані заново: `python tools/generate_data.py`.
 
 У репозиторії немає реальних даних, паролів чи ключів.
+
+## База даних SQLite (ДЗ7)
+
+Ті самі дані перенесено в базу [db/my_app.db](db/my_app.db): 3 таблиці, пов'язані ключами.
+
+```
+clients ──1───< sales >───1── products
+ (15)          (2136)          (36)
+```
+
+- [db/schema.txt](db/schema.txt) – схема: таблиці, типи, правила (PK, FK, NOT NULL, UNIQUE, CHECK) і чому так;
+- [db/create_tables.sql](db/create_tables.sql) – `CREATE TABLE` для трьох таблиць;
+- [db/queries.sql](db/queries.sql) – 7 запитів-питань торгового представника: SELECT, INNER і LEFT JOIN, GROUP BY, HAVING.
+
+```powershell
+python -m tools.build_db     # збудувати базу з CSV (зіпсовані рядки відсіюються)
+python -m tools.run_sql      # виконати всі запити з queries.sql
+python -m tools.run_sql 5    # лише запит №5
+```
+
+DB Browser for SQLite на робочому ноутбуці заблоковано адміністратором, тому базу створено скриптом з `create_tables.sql`, а запити виконано через Python (`sqlite3` + pandas).
 
 ## Що далі (фінальний проєкт)
 

@@ -3,7 +3,7 @@
 
 from app import config
 from app.brief import filter_sales, make_brief, summarize
-from app.data_loader import load_all
+from app.data_loader import load_all_db
 from app.exceptions import ReportError
 
 CLIENTS_TO_SHOW = ["C07", "C03", "C08", "C10", "C99"]   # C99 – навмисно неіснуючий
@@ -28,9 +28,7 @@ def print_brief(client_id, sales, products, clients, today):
 
 def main():
     try:
-        sales, warnings, products, clients = load_all(
-            config.SALES_FILE, config.PRODUCTS_FILE, config.CLIENTS_FILE
-        )
+        sales, warnings, products, clients = load_all_db(config.DB_FILE)
     except ReportError as error:
         print("ПОМИЛКА:", error)
         return

@@ -4,7 +4,7 @@ import streamlit as st
 
 from app import config
 from app.brief import filter_sales, make_brief, summarize
-from app.data_loader import load_all
+from app.data_loader import load_all_db
 from app.exceptions import ReportError
 
 st.set_page_config(page_title="Бриф перед візитом", page_icon="🧰")
@@ -12,9 +12,7 @@ st.title("🧰 Бриф перед візитом")
 
 # 1. ДАНІ. Проблема з файлами -> зрозуміле повідомлення замість traceback
 try:
-    sales, warnings, products, clients = load_all(
-        config.SALES_FILE, config.PRODUCTS_FILE, config.CLIENTS_FILE
-    )
+    sales, warnings, products, clients = load_all_db (config.DB_FILE)
 except ReportError as error:
     st.error(f"Не вдалося завантажити дані: {error}")
     st.stop()
