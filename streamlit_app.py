@@ -23,7 +23,8 @@ today = sales["date"].max()   # дані вигадані: «сьогодні» 
 
 # 2. ФІЛЬТРИ в боковій панелі (на телефоні вона ховається під ☰ ліворуч угорі)
 st.sidebar.header("Фільтри")
-client_name = st.sidebar.selectbox("Клієнт", clients["name"])
+names = dict(zip(clients["client_id"], clients["name"]))
+client_id = st.sidebar.selectbox("Клієнт", clients["client_id"], format_func=names.get)
 months = st.sidebar.select_slider("Період, місяців", options=[1, 3, 6, 12], value=3)
 
 if warnings:
@@ -32,8 +33,7 @@ if warnings:
             st.write(w)
 
 # 3. КЛІЄНТ: уся історія – для брифу, обраний період – для цифр
-client = clients[clients["name"] == client_name].iloc[0]
-client_id = client["client_id"]
+client = clients[clients["client_id"] == client_id].iloc[0]
 client_sales = sales[sales["client_id"] == client_id]
 period_sales = filter_sales(sales, client_id, months, today)
 

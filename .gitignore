@@ -9,3 +9,6 @@ __pycache__/
 # секрети: паролі, ключі
 .env
 .streamlit/secrets.toml
+
+# матеріали курсу (PDF) – не публікуємо
+*.pdf

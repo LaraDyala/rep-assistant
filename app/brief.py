@@ -31,7 +31,7 @@ def days_since_last_order(sales, today):
     """Скільки днів минуло від останнього замовлення клієнта. Немає замовлень -> None."""
     if sales.empty:
         return None
-    return (today - sales["date"]. max()).days
+    return (today - sales["date"].max()).days
 
 
 def sleeping_categories(sales, products, today, months=3, seasonal=()):

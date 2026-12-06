@@ -19,8 +19,8 @@ def read_table(path, required_columns):
     if missing:
         raise DataFileError(f"У файлі {path.name} немає стовпців: {', '.join(missing)}")
 
-    return df   
-    
+    return df
+
 
 def load_sales(path):
     """Читає продажі. Повертає (good, warnings).
@@ -34,7 +34,7 @@ def load_sales(path):
     df["price"] = pd.to_numeric(df["price"], errors="coerce")
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
 
-    bad = df["qty"].isna() | df["price"].isna() | df["date"].isna() | df["code"].isna()
+    bad = df["qty"].isna() | df["price"].isna() | df["date"].isna() | df["code"].isna() | df["client_id"].isna()
 
     warnings = []
     for i, row in df[bad].iterrows():
