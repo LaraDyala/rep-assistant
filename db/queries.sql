@@ -20,12 +20,12 @@ ORDER BY price DESC
 LIMIT 5;
 
 -- 3. Що Господар (C03) купував востаннє? 5 останніх рядків продажів.
--- Результат: усі 5 рядків з одного замовлення Z-0346 від 2026-09-27 (напр. KV-1021, 1 шт.) –
+-- Результат: усі 5 рядків з одного замовлення Z-0346 від 2026-09-27 (першим KV-5001, 25 шт.) –
 --            після нього Господар нічого не замовляв.
 SELECT date, order_id, code, qty
 FROM sales
 WHERE client_id = 'C03'
-ORDER BY date DESC
+ORDER BY date DESC, id DESC   -- id: у межах однієї дати порядок завжди однаковий
 LIMIT 5;
 
 
@@ -62,12 +62,13 @@ INNER JOIN products AS p ON s.code = p.code
 GROUP BY p.category
 ORDER BY turnover DESC;
 
--- 7. HAVING: хто з клієнтів «згасає» – останнє замовлення понад 45 днів тому (раніше 2026-10-11)?
+-- 7. HAVING: хто з клієнтів «згасає» – останнє замовлення понад 45 днів тому?
+--    Межу рахує сам SQL: дата останнього продажу в базі мінус 45 днів (= 2026-10-11).
 --    WHERE фільтрує рядки ДО групування, HAVING – групи ПІСЛЯ.
 -- Результат: 1 клієнт – C03 Господар, останнє замовлення 2026-09-27.
 --            Той самий «клієнт згасає», що знаходить бриф у Python.
 SELECT c.client_id, c.name, MAX(s.date) AS last_order
 FROM clients AS c
 INNER JOIN sales AS s ON s.client_id = c.client_id
-GROUP BY c.client_id
-HAVING MAX(s.date) < '2026-10-11';
+GROUP BY c.client_id, c.name
+HAVING MAX(s.date) < date((SELECT MAX(date) FROM sales), '-45 days');

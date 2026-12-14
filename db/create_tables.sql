@@ -29,3 +29,13 @@ CREATE TABLE sales (
     FOREIGN KEY (client_id) REFERENCES clients (client_id),
     FOREIGN KEY (code)      REFERENCES products (code)
 );
+
+-- ДЗ8: нотатки після візиту. Їх створює, змінює й видаляє API (api.py).
+CREATE TABLE IF NOT EXISTS notes (
+    id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    client_id TEXT    NOT NULL,
+    date      TEXT    NOT NULL,                           -- 'РРРР-ММ-ДД', коли записали
+    text      TEXT    NOT NULL CHECK (length(text) BETWEEN 1 AND 500),
+    done      INTEGER NOT NULL DEFAULT 0 CHECK (done IN (0, 1)),   -- 1 = обіцянку виконано
+    FOREIGN KEY (client_id) REFERENCES clients (client_id)
+);

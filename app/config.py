@@ -11,3 +11,4 @@ SALES_FILE = DATA_DIR / "sales.csv"
 SEASONAL_CATEGORIES = ["Сад"]   # не вважаємо «сплячими» поза сезоном
 INACTIVE_DAYS = 45              # стільки днів без замовлень = клієнт згасає
 DB_FILE = BASE_DIR / "db" / "my_app.db"   # база SQLite (ДЗ7)
+LOG_FILE = BASE_DIR / "api.log"         # лог API (ДЗ8)
